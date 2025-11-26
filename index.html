@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>차병건 1등 과학 연구소</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Inter & Noto Sans KR) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* 기본 폰트 설정 (Inter 우선, 한글은 Noto Sans KR) */
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            background-color: #e0f7fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        /* 배경 이미지 및 오버레이 */
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1574974636021-e50b0ef21f6a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjUyOXwwfDF8c2VhcmNofDE4fHxzY2llbmNlJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3Mzc1NjA0OTB8MA&ixlib=rb-4.0.3&q=80&w=1080');
+            background-size: cover;
+            background-position: center;
+            background-color: rgba(0, 121, 145, 0.1);
+            background-blend-mode: multiply;
+            z-index: -1;
+        }
+
+        /* 메인 컨테이너 */
+        .main-container {
+            width: 100%;
+            max-width: 900px;
+            margin: 2rem auto;
+            background-color: rgba(255, 255, 255, 0.85); 
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* 헤더 (제목) */
+        .header {
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #4dd0e1, #80deea);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        }
+       
+        /* 컨텐츠 영역 */
+        #content-area {
+            padding: 1rem;
+        }
+       
+        @media (min-width: 768px) {
+            #content-area {
+                padding: 2rem;
+            }
+        }
+
+        /* 메뉴 버튼 파스텔 톤 */
+        .menu-button {
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 5rem;
+            line-height: 1.3;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .pastel-1 { background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%); }
+        .pastel-2 { background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%); }
+        .pastel-3 { background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%); }
+        .pastel-4 { background: linear-gradient(135deg, #fdcbf1 0%, #e6dee9 100%); }
+        .pastel-5 { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); }
+        .pastel-6 { background: linear-gradient(135deg, #c5f4e0 0%, #b2e4f0 100%); }
+
+        /* 컨텐츠 섹션 (기본 숨김) */
+        .content-section {
+            display: none;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 12px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* 홈 섹션만 처음에 보이도록 */
+        #home {
+            display: block;
+            background-color: transparent;
+            padding: 0;
+            margin-top: 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 유튜브 영상 반응형 */
+        .video-thumbnail-container {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .video-thumbnail-container img {
+            width: 100%;
+            display: block;
+        }
+
+        /* 프로필 섹션 스타일 */
+        .profile-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+        @media (min-width: 768px) {
+            .profile-content {
+                grid-template-columns: 2fr 1.8fr;
+            }
+        }
+        .profile-img-container {
+            width: 100%;
+            max-width: 280px;
+            margin: 0 auto;
+            height: auto;
+            border-radius: 12px; 
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            background-color: #ffffff;
+        }
+        .profile-img-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+        @media (min-width: 768px) {
+            .profile-img-container {
+                order: 2;
+                margin: 0 0 0 auto;
+            }
+            .profile-text {
+                order: 1;
+            }
+        }
+       
+        /* [처음으로] 버튼 스타일 */
+        .back-button {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.5rem 1.5rem;
+            background-color: #06b6d4;
+            color: white;
+            font-weight: bold;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+        }
+        .back-button:hover {
+            background-color: #0891b2;
+        }
+
+        /* [영상 보기] 버튼 스타일 */
+        .video-link-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 0.75rem 2rem;
+            background-color: #1E90FF;
+            color: white;
+            font-weight: bold;
+            border-radius: 0.5rem;
+            border: 2px solid white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            z-index: 10;
+        }
+        .video-link-button:hover {
+            background-color: #1c80e3;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            transform: translate(-50%, -50%) scale(1.05);
+        }
+
+        /* 프로필 텍스트 스타일 */
+        .profile-text {
+            font-size: 1rem;
+        }
+        .profile-text p {
+            margin-bottom: 0.5rem;
+        }
+       
+        .profile-list-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.25rem;
+            text-indent: -1.1em; 
+            padding-left: 1.1em; 
+        }
+        .profile-list-item::before {
+            content: '•';
+            color: #1E90FF;
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+
+        /* 리스트 스타일 */
+        .custom-list-item {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.05em;
+        }
+        .custom-list-item::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: #06b6d4;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .custom-list-sub-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.25rem;
+            text-indent: -1.1em; 
+            padding-left: 1.1em; 
+            font-size: 0.9em;
+            color: #4b5563;
+        }
+        .custom-list-sub-item::before {
+            content: '–';
+            color: #06b6d4; 
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+       
+        /* 연락처 버튼 스타일 */
+        .contact-link-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .contact-link-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        .contact-phone {
+            background-color: #f3f4f6;
+            color: #1f2937;
+            justify-content: space-between;
+        }
+        .contact-phone:hover {
+            background-color: #e5e7eb;
+        }
+        .contact-kakao {
+            background-color: #FEE500;
+            color: #191919;
+        }
+        .contact-kakao:hover {
+            background-color: #fadb00;
+        }
+        .contact-naver {
+            background-color: #03C75A;
+            color: white;
+        }
+        .contact-naver:hover {
+            background-color: #02b04e;
+        }
+        .contact-instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+        }
+        .contact-youtube {
+            background-color: #FF0000;
+            color: white;
+        }
+        .contact-youtube:hover {
+            background-color: #cc0000;
+        }
+
+        /* 수강후기 카드 스타일 */
+        .review-card {
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1rem;
+        }
+        .review-card-header {
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+        .review-card-name {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #111827;
+        }
+        .review-card-info {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #4b5563;
+        }
+        .review-card-badge {
+            display: inline-block;
+            background-color: #1E90FF;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        .review-card-body {
+            font-size: 1rem;
+            color: #374151;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        /* 커스텀 브레이크 속성 (한글 줄바꿈) */
+        .break-keep {
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- 배경 오버레이 -->
+    <div class="background-overlay"></div>
+
+    <!-- 메인 컨테이너 -->
+    <div class="main-container">
+        <!-- 헤더 -->
+        <header class="header">
+            <h1 class="text-3xl md:text-4xl font-black text-white tracking-tight leading-tight">
+                <span class="text-2xl md:text-3xl">차병건</span>
+                <span class="text-3xl md:text-4xl mx-2" style="color: #1E90FF;">1등 과학</span>
+                <span class="text-2xl md:text-3xl">연구소</span>
+            </h1>
+            <h2 class="text-lg md:text-xl font-bold mt-3" style="color: #FFFFFF;">
+                메가스터디 러셀 수능 화학
+            </h2>
+        </header>
+
+        <!-- 컨텐츠 영역 -->
+        <main id="content-area" class="p-6 md:p-8">
+           
+            <!-- 홈 (첫 화면) -->
+            <section id="home" class="content-section text-center">
+                <h3 class="text-xl sm:text-2xl font-bold text-gray-800 mb-6">
+                    차병건T 수업 안내에 오신 것을 환영합니다.
+                </h3>
+                <p class="text-xl md:text-2xl font-bold text-gray-800 my-6 leading-tight whitespace-nowrap">
+                    '수능 화학'의 
+                    <span class="text-red-600 text-2xl md:text-3xl font-extrabold">'정.답'</span>
+                </p>
+                <p class="text-xl md:text-2xl font-semibold text-gray-700 leading-loose my-6">
+                    <span class="text-cyan-600 font-bold whitespace-nowrap">[진짜 전문가의 수능 화학]</span>
+                    <br> 여러분을 1등급으로 안내합니다.
+                </p>
+            </section>
+
+            <!-- 차병건T 프로필 -->
+            <section id="profile" class="content-section">
+                <div class="profile-content">
+                    <div class="profile-text text-base text-gray-700">
+                        <strong class="text-lg text-gray-900 font-bold">차병건 선생님</strong>
+                        <p class="mt-1">연세대학교 대학원</p>
+                        <p>17년차 수능/내신 과학탐구 강사</p>
+                        <hr class="my-3 border-gray-300">
+                        <p class="mt-2 mb-2"><strong class="text-base text-gray-900 font-bold">(주) 솔베이에듀케이션 대표이사</strong></p>
+                        <div class="pl-4 text-sm"> 
+                            <p class="profile-list-item">수능 과학탐구 문항 제작 및 공급</p>
+                            <p class="profile-list-item">개정 통합과학 수능/내신 문항 제작 및 공급</p>
+                            <p class="profile-list-item">과학 탐구 수능/내신 교재 제작 및 공급</p>
+                            <p class="profile-list-item">과학 강사 양성 및 컨설팅</p>
+                        </div>
+                        <hr class="my-3 border-gray-300">
+                        <div class="space-y-2">
+                            <p><span class="inline-block w-12 font-semibold text-cyan-700">현)</span> <strong class="text-gray-800 font-semibold">시대인재</strong></p>
+                            <p><span class="inline-block w-12 font-semibold text-cyan-700">현)</span> <strong class="text-gray-800 font-semibold">메가스터디 러셀</strong></p>
+                            <p><span class="inline-block w-12 font-semibold text-cyan-700">현)</span> <strong class="text-gray-800 font-semibold">미래탐구, 대치다원</strong></p>
+                        </div>
+                        <div class="space-y-2 mt-3">
+                            <p><span class="inline-block w-12 font-medium text-gray-500">전)</span> <span class="font-semibold text-gray-600">메가스터디 수능화학 모의고사 검토</span></p>
+                            <p><span class="inline-block w-12 font-medium text-gray-500">전)</span> <span class="font-semibold text-gray-600">압구정 지니어스올이즈에듀 부원장</span></p>
+                        </div>
+                    </div>
+                    <div class="profile-img-container" style="border: none; background-color: white;">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiMlO7C_5y9Q5gWehWJ6am2YnR-c5NFu5M-w&s" alt="차병건 선생님 프로필 사진">
+                    </div>
+                </div>
+                <button onclick="showSection('home')" class="back-button">처음으로</button>
+            </section>
+
+            <!-- 러셀 수능 화학 수업 안내 (구: 실력완성) -->
+            <section id="class-silryeok" class="content-section">
+                <!-- Main Title -->
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+                    <span class="text-blue-600">Chemy CHA</span> 수능 수업 안내
+                </h3>
+
+                <!-- Cards Container -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Card 1: 1-2월 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-200 hover:shadow-lg transition-all duration-300">
+                        <div class="bg-gradient-to-r from-cyan-500 to-blue-500 p-4">
+                            <h4 class="text-white font-bold text-lg">1-2월</h4>
+                            <p class="text-cyan-100 font-semibold text-sm">1stSCIENCE 수능화학 개념 완성</p>
+                        </div>
+                        <div class="p-5">
+                            <!-- break-keep 클래스 추가: 단어 단위 줄바꿈 -->
+                            <ul class="space-y-2 text-sm text-gray-700 break-keep">
+                                <li class="flex items-start"><span class="mr-2 text-blue-500 font-bold flex-shrink-0">•</span>수능 화학의 기본 개념 이해+암기 또 암기</li>
+                                <li class="flex items-start"><span class="mr-2 text-blue-500 font-bold flex-shrink-0">•</span><span><span class="text-gray-900 font-medium">[1단원 양적관계, 4단원 중화반응 등 킬러/ 준킬러]</span> 문항 <span class="text-red-500 font-bold">[바른풀이,빠른풀이- 바풀빠풀]!!</span></span></li>
+                                <li class="flex items-start"><span class="mr-2 text-blue-500 font-bold flex-shrink-0">•</span>킬러 문항 (화학식량과 몰/양적관계 매시간 1문항씩)</li>
+                                <li class="flex items-start"><span class="mr-2 text-blue-500 font-bold flex-shrink-0">•</span>기출문제를 통한 문제에 적용되는 개념 정리, 심화 문제 풀이 연습</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: 3-5월 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-200 hover:shadow-lg transition-all duration-300">
+                        <div class="bg-gradient-to-r from-green-400 to-teal-500 p-4">
+                            <h4 class="text-white font-bold text-lg">3-5월</h4>
+                            <p class="text-green-100 font-semibold text-sm">1stSCIENCE 수능화학 기출 앤 연계</p>
+                        </div>
+                        <div class="p-5">
+                            <!-- break-keep 클래스 추가 -->
+                            <ul class="space-y-2 text-sm text-gray-700 break-keep">
+                                <li class="flex items-start"><span class="mr-2 text-teal-500 font-bold flex-shrink-0">•</span><span><span class="text-red-500 font-bold">[빠풀바풀]</span> 수능 기출 문항, 연계문항 적용</span></li>
+                                <li class="flex items-start"><span class="mr-2 text-teal-500 font-bold flex-shrink-0">•</span>킬러 문항 (화학식량과 몰/양적관계 매시간 1문항씩)</li>
+                                <li class="flex items-start"><span class="mr-2 text-teal-500 font-bold flex-shrink-0">•</span>연계문항 5개년 반복 풀이, 암기 암기 또 암기</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: 6-8월 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-200 hover:shadow-lg transition-all duration-300">
+                        <div class="bg-gradient-to-r from-orange-400 to-red-400 p-4">
+                            <h4 class="text-white font-bold text-lg">6-8월</h4>
+                            <p class="text-orange-100 font-semibold text-sm">1stSCIENCE 수능화학 스페셜 N제 앤 19min모의고사</p>
+                        </div>
+                        <div class="p-5">
+                            <!-- break-keep 클래스 추가 -->
+                            <ul class="space-y-2 text-sm text-gray-700 break-keep">
+                                <li class="flex items-start"><span class="mr-2 text-orange-500 font-bold flex-shrink-0">•</span>연계문항, 기출 문항 변형 N제</li>
+                                <li class="flex items-start"><span class="mr-2 text-orange-500 font-bold flex-shrink-0">•</span><span><span class="text-red-500 font-bold">[빠풀바풀]</span> 적용 연습</span></li>
+                                <li class="flex items-start"><span class="mr-2 text-orange-500 font-bold flex-shrink-0">•</span><span>19분 모의고사로 <span class="text-gray-900 font-medium">[암기형 문항], [준킬러 문항]</span> 19분 이내에 풀이 연습</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: 9-10월 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-200 hover:shadow-lg transition-all duration-300">
+                        <div class="bg-gradient-to-r from-purple-500 to-indigo-500 p-4">
+                            <h4 class="text-white font-bold text-lg">9-10월</h4>
+                            <p class="text-purple-100 font-semibold text-sm">1stSCIENCE 수능화학 FINAL모의고사</p>
+                        </div>
+                        <div class="p-5">
+                            <!-- break-keep 클래스 추가 -->
+                            <ul class="space-y-2 text-sm text-gray-700 break-keep">
+                                <li class="flex items-start"><span class="mr-2 text-indigo-500 font-bold flex-shrink-0">•</span>파이널 모의고사로 1등급 완성</li>
+                                <li class="flex items-start"><span class="mr-2 text-indigo-500 font-bold flex-shrink-0">•</span>킬러문항 킬링하기</li>
+                                <li class="flex items-start"><span class="mr-2 text-indigo-500 font-bold flex-shrink-0">•</span>안정적인 시간 확보, 현장 분위기 체험</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- *** [신규] 1~2월 주차별 진도표 추가 *** -->
+                <div class="mt-12 w-full bg-white rounded-xl shadow-md overflow-hidden border border-gray-200">
+                    <div class="bg-cyan-50 p-4 border-b border-cyan-100">
+                        <h4 class="font-bold text-cyan-800 text-lg text-center">1~2월 주차별 상세 진도</h4>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-gray-700">
+                            <thead class="bg-gray-50 text-gray-800 font-bold border-b border-gray-200">
+                                <tr>
+                                    <th class="p-3 text-center whitespace-nowrap border-r border-gray-200">구분</th>
+                                    <th class="p-3 text-center whitespace-nowrap border-r border-gray-200 w-16">회차</th>
+                                    <th class="p-3 text-center whitespace-nowrap border-r border-gray-200 w-24">날짜</th>
+                                    <th class="p-3 text-left whitespace-nowrap">진도 내용</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <!-- 1월 과정 -->
+                                <tr class="hover:bg-blue-50 transition-colors">
+                                    <td rowspan="4" class="p-3 text-center font-bold bg-blue-50/50 border-r border-gray-200 align-middle">1월<br>과정</td>
+                                    <td class="p-3 text-center border-r border-gray-200 align-middle">1</td>
+                                    <td class="p-3 text-center border-r border-gray-200 align-middle">1/6 (화)</td>
+                                    <td class="p-3 align-middle">화학과 우리 생활 / 화학식량과 몰</td>
+                                </tr>
+                                <tr class="hover:bg-blue-50 transition-colors">
+                                    <td class="p-3 text-center border-r border-gray-200 align-middle">2</td>
+                                    <td class="p-3 text-center border-r border-gray-200 align-middle">1/13 (화)</td>
+                                    <td class="p-3 align-middle">화학반응 양적관계</td>
+                                </tr>
+                                <tr class="hover:bg-blue-50 transition-colors">
+                                    <td class="p-3 text-center border-r border-gray-200 align-middle">3</td>
+                                    <td class="p-3 text-center border-r border-gray-200 align-middle">1/20 (화)</td>
+                                    <td class="p-3 align-middle">용액의 농도 / 원자구조</td>
+                                </tr>
+                                <tr class="hover:bg-blue-50 transition-colors">
+                                    <td class="p-3 text-center border-r border-gray-200 align-middle">4</td>
+                                    <td class="p-3 text-center border-r border-gray-200 align-middle">1/27 (화)</td>
+                                    <td class="p-3 align-middle">오비탈과 전자배치 / 주기율표</td>
+                                </tr>
+                                
+                                <!-- 2월 과정 -->
+                                <tr class="hover:bg-green-50 transition-colors">
+                                    <td rowspan="4" class="p-3 text-center font-bold bg-green-50/50 border-r border-gray-200 align-middle">2월<br>과정</td>
+                                    <td class="p-3 text-center border-r border-gray-200 align-middle">5</td>
+                                    <td class="p-3 text-center border-r border-gray-200 align-middle">2/3 (화)</td>
+                                    <td class="p-3 align-middle">주기적 성질 / 화학결합</td>
+                                </tr>
+                                <tr class="hover:bg-green-50 transition-colors">
+                                    <td class="p-3 text-center border-r border-gray-200 align-middle">6</td>
+                                    <td class="p-3 text-center border-r border-gray-200 align-middle">2/10 (화)</td>
+                                    <td class="p-3 align-middle">분자구조와 성질 / 동적평형</td>
+                                </tr>
+                                <tr class="hover:bg-green-50 transition-colors">
+                                    <td class="p-3 text-center border-r border-gray-200 align-middle">7</td>
+                                    <td class="p-3 text-center border-r border-gray-200 align-middle">2/17 (화)</td>
+                                    <td class="p-3 align-middle">pH 농도 / 중화반응</td>
+                                </tr>
+                                <tr class="hover:bg-green-50 transition-colors">
+                                    <td class="p-3 text-center border-r border-gray-200 align-middle">8</td>
+                                    <td class="p-3 text-center border-r border-gray-200 align-middle">2/24 (화)</td>
+                                    <td class="p-3 align-middle">산화환원 반응</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <button onclick="showSection('home')" class="back-button mt-8 block mx-auto">처음으로</button>
+            </section>
+
+            <!-- 관리 SYSTEM -->
+            <section id="system" class="content-section">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">관리 SYSTEM</h3>
+                <p class="text-center text-gray-700 text-lg mb-2">오늘의 <span class="font-bold text-red-600">오답</span>이 <span class="font-bold text-red-600">내일의 정답</span>이 됩니다.</p>
+                <p class="text-center text-2xl font-bold text-blue-600 mb-6">아이들의 성적=선생님의 관심. Yes !!</p>
+                <hr class="my-6 border-gray-300">
+                <div class="space-y-6 text-gray-800">
+                    <div>
+                        <h4 class="text-xl font-bold text-cyan-700 mb-2">과제물 중간 점검</h4>
+                        <ul class="space-y-1 mb-3">
+                            <li class="custom-list-item">주차별 과제물 수요일이후 중간점검- 학부모 문자 발송</li>
+                            <li class="custom-list-item">중간 점검 방법: 링크 접속해 학생 이름/반/주차 선택 후 과제 현재 상태 체크 후 완료</li>
+                            <li class="custom-list-sub-item">(단. 링크 답변 완료 후 과제물 현재까지 완료 된 부분 사진/동영상 촬영 후 전송까지 완료해야 인정)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-cyan-700 mb-2">학부모 밴드</h4>
+                        <ul class="space-y-1">
+                            <li class="custom-list-item">수업 사진 & 동영상 업로드
+                                <ul class="list-disc pl-10 text-gray-700 text-base"> <li>수업 분위기 파악 및 진도 파악</li> </ul>
+                            </li>
+                            <li class="custom-list-item">필수 공지 사항 업로드</li>
+                            <li class="custom-list-item">입시자료 업로드</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-cyan-700 mb-2">SNS 테스트 <span class="font-semibold text-blue-600">[LINK 테스트-ox빈칸 채우기]</span></h4>
+                        <ul class="space-y-1 mb-3">
+                            <li class="custom-list-item">수능 기출, 연계 교재 지문으로 구성</li>
+                            <li class="custom-list-item">테스트 응시 후 본인 오답 확인 가능</li>
+                            <li class="custom-list-item">링크 테스트 미응시자 개별 연락</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-cyan-700 mb-2">공지&학습 상태 발송</h4>
+                        <ul class="space-y-1">
+                            <li class="custom-list-item"><span class="font-semibold text-blue-600">[카카오 채널 차병건1등 과학 연구소]</span> 친구 추가 필수</li>
+                            <li class="custom-list-item">비정기적 상담 전화 
+                                <ul class="list-disc pl-10 text-gray-700 text-base"><li>부모님과 소통을 통해 아이들의 상태 파악</li></ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-cyan-700 mb-2">개별 오답노트</h4>
+                        <ul class="space-y-1">
+                            <li class="custom-list-item"><span class="font-semibold text-blue-600">[블랙박스]</span> 제공</li>
+                            <li class="custom-list-item">매시간 과제물 봉투에 함께 배부됩니다.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-cyan-700 mb-2">개별 클리닉</h4>
+                        <ul class="space-y-1">
+                            <li class="custom-list-item">클리닉- 차병건1등 과학 연구소 앱 신청</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-cyan-700 mb-2">킬러/준킬러 풀이 추가 영상</h4>
+                        <ul class="space-y-1">
+                            <li class="custom-list-item">수업 시간에 풀지 못한 문항에 대한 추가 영상 링크 발송</li>
+                        </ul>
+                    </div>
+                </div>
+                <button onclick="showSection('home')" class="back-button">처음으로</button>
+            </section>
+
+            <!-- 관리 SYSTEM 맛보기 -->
+            <section id="system-preview" class="content-section">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">관리 SYSTEM 맛보기</h3>
+                <p class="text-center text-2xl font-bold text-gray-800 mb-6">'차병건 1등 과학 연구소'의 관리 시스템을 미리 체험해보세요.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+                    <!-- *** 수정: 과제물 중간 점검 링크 변경됨 *** -->
+                    <a href="https://script.google.com/macros/s/AKfycbznK5rN6G3sSFMOj4hCygAOE9VAiAJKLNa2pb7GVcjNl4QpHWldraNNsd5PqWFrqwjm/exec" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="menu-button w-full text-white font-bold py-4 px-3 text-sm rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+                       style="background-color: #EF4444; min-height: 6rem;"
+                       onmouseover="this.style.backgroundColor='#DC2626'"
+                       onmouseout="this.style.backgroundColor='#EF4444'">
+                       과제물 중간 점검<br>바로가기
+                    </a>
+                    <a href="https://script.google.com/macros/s/AKfycbwTvaMYNVc1pLF6rr2WivUzxPpkTCqN2dlEg-PevZBb-8c69_l63Dh_B-h0__22G0ujcQ/exec" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="menu-button w-full text-gray-900 font-bold py-4 px-3 text-sm rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+                       style="background-color: #FACC15; min-height: 6rem;"
+                       onmouseover="this.style.backgroundColor='#EAB308'"
+                       onmouseout="this.style.backgroundColor='#FACC15'">
+                       클리닉 신청<br>바로가기
+                    </a>
+                    <a href="https://script.google.com/macros/s/AKfycbxUxFL9QN4f1lltGc3QpO9NCtW2XlzOWIQLNDjF7b7gQVqjt6TnFlxKXzYnSjTg0A69/exec" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="menu-button w-full text-white font-bold py-4 px-3 text-sm rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+                       style="background-color: #22C55E; min-height: 6rem;"
+                       onmouseover="this.style.backgroundColor='#16A34A'"
+                       onmouseout="this.style.backgroundColor='#22C55E'">
+                       LINK 테스트<br>바로가기
+                    </a>
+                </div>
+                <button onclick="showSection('home')" class="back-button block mx-auto">처음으로</button>
+            </section>
+
+            <!-- 수업 소개 영상 -->
+            <section id="video" class="content-section">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">수업 소개 영상</h3>
+                <div class="video-thumbnail-container">
+                    <img src="https://i.ytimg.com/vi/5JYKPyZF5mk/hqdefault.jpg" alt="수업 소개 영상 썸네일" class="w-full">
+                    <div class="absolute inset-0 bg-black opacity-30 rounded-lg transition-opacity duration-300 hover:opacity-10"></div>
+                    <a href="https://youtu.be/mG8jO4pfDOw?si=54A_ZyZUStH45jvv" target="_blank" rel="noopener noreferrer" class="video-link-button">영상 보기</a>
+                </div>
+                <div class="text-center"><button onclick="showSection('home')" class="back-button block mx-auto">처음으로</button></div>
+            </section>
+           
+            <!-- 수강생 후기 -->
+            <section id="review" class="content-section">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">수강생 후기</h3>
+                <div class="space-y-6 max-h-[60vh] overflow-y-auto pr-2">
+                    <div class="review-card"><div class="review-card-header"><h4 class="review-card-name">최00 (서울대 치의예과)</h4><p class="review-card-info">2024 망포고 졸업</p><span class="review-card-badge">수능 화학 1등급</span></div><p class="review-card-body">고등학교 3학년 겨울 방학부터 차병건 선생님께 수능 화학I 수업을 들었습니다. 2학년 내신때 화학 등급이 좋지 못해 사실 걱정이 많았습니다. 하지만 선생님을 만나 같이 공부를 하며 화학에 눈을 뜬 것 같습니다. 특히 양적관계, 중화반응 풀이법은 선생님의 방식이 최고라 생각합니다. 고2 때 선생님 수업을 듣지 못한게 후회될 정도였습니다. 솔찍히 선생님을 만나지 못했다면 화학 1등급은 기대를 하지 못했을것 같습니다. 화학이 어렵고 점수가 고민이라면 저는 병건쌤 수업을 꼭 추천합니다.</p></div>
+                    <div class="review-card"><div class="review-card-header"><h4 class="review-card-name">김00 (가톨릭대 의대)</h4><p class="review-card-info">2023 영동고 졸업</p><span class="review-card-badge">수능 화학 만점, 내신 1등급</span></div><p class="review-card-body">중등 올림피아드, 그리고 고등학교 과학 수업에 이르기까지 차병건쌤 도움을 정말 많이 받았습니다. 파이팅 넘치는 강의, 흠결없는 풀이, 그리고 꼼꼼하고 자상한 관리까지! 차병건쌤과 함께 공부해서 1등급 걱정이 없었던 것 같습니다. 화학은 무조건 차병건 쌤 입니다.</p></div>
+                    <div class="review-card"><div class="review-card-header"><h4 class="review-card-name">박00 (경북대 의대)</h4><p class="review-card-info">2023 대구 경신고 졸업</p><span class="review-card-badge">수능 화학 만점</span></div><p class="review-card-body">차병건 선생님 수업의 가장 큰 장점은 빠른 문제풀이 방식과 정확한 문제 풀이 방식을 알려주시는 것 입니다. 수능 시험에서 시간 관리와 문제 풀이 정확성을 높일 수 있었습니다. 그리고 꼼꼼하고 학생들의 수준에 맞춰 설명을 해주시고 알기 쉽게 설명해주십니다. 항상 에너지 넘치고 열정적이셔서 수업만 따라가다 보면 동기부여와 더불어 최대한으로 공부하고 있는 자신의 모습을 찾아볼 수 있습니다.</p></div>
+                    <div class="review-card"><div class="review-card-header"><h4 class="review-card-name">김00 (동국대 의대)</h4><p class="review-card-info">2023 현대고 졸업</p><span class="review-card-badge">수능 화학 만점, 내신 1등급</span></div><p class="review-card-body">차병건 선생님의 수업을 들으면서 알아야 할 화학Ⅰ 필수적인 개념부터 심화된 개념까지 차근차근 알게 되었습니다. 또한 많은 학습량과 수업시간의 반복을 통한 자연스러운 필수 개념 암기까지 된다는 점이 선생님의 수업 장점 중 하나라고 생각됩니다. 특히 킬러 문항에 대한 접근법을 선생님 수업을 통해 확실히 습득하였습니다. 차병건 선생님 수업은 정말 최고입니다.</p></div>
+                    <div class="review-card"><div class="review-card-header"><h4 class="review-card-name">김00 (경희대 한의대)</h4><p class="review-card-info">2021 세화여고 졸업</p><span class="review-card-badge">수능 화학 만점, 내신 1등급</span></div><p class="review-card-body">중학교 내신부터 올림피아드, 고1 융과, 화학, 생명까지 대부분의 시간을 차병건 쌤과 공부하였습니다.  정말 재미있게 넘치는 열정으로 수업해 주셨고 시험기간에는 밤새 질문을 해도 언제나 대답을 해주셨습니다. 특히 화학 1단원으로 어려워 할때는 끝없는 클리닉으로 잡아 주셨습니다. 당연히 내신도 수능도 모드 1등 급이 었고 좋은 결과를 얻을수 있었습니다</p></div>
+                    <div class="review-card"><div class="review-card-header"><h4 class="review-card-name">김00 (경희대 의대)</h4><p class="review-card-info">2022 세화고 졸업</p><span class="review-card-badge">수능 화학 만점, 내신 1등급</span></div><p class="review-card-body">중학교 2학년에 처음 만난 차병건 쌤은 정말 열정이 넘치는 분이셨습니다. 그때이후 고등학교 졸업때까지 다른 과학선생님을 만난적이 없습니다. 고퀄의 자료와 깐깐하고 군더더기 없는 설명은 선생님의 최고의 장점입니다. 특히 넘치는 에너지로 수업해주시는 열정에 항상 감동을 받았습니다. 후배들이 화학 수업을 추천해 달라 한다면 제일 먼저 차병건 쌤을 추천합니다</p></div>
+                    <div class="review-card"><div class="review-card-header"><h4 class="review-card-name">임00 (성균관대 약대)</h4><p class="review-card-info">2020 동성고 졸업</p><span class="review-card-badge">수능 화학 만점 / 내신 화학 전교 1등</span></div><p class="review-card-body">차병건 선생님의 수업을 들으면서 내신과 수능에서 정말 많은 도움을 받았습니다. 특히 화학에서 대부분의 수험생들이 어려워 하는 양적관계나 몰농도 단원을 차근차근 이해하기 쉽게 설명해주셨고 문제 풀이 방법도 다양하게 알려 주셨습니다. 그리고 쉬운 단원이라고 해도 문제에 나오는 포인트들을 정확하게 집어주셨습니다. 중학교 과학부터 수능까지 거의 완벽하게 대비할 수 있었습니다. </p></div>
+                    <div class="review-card"><div class="review-card-header"><h4 class="review-card-name">김00 (서울대 신소재학부)</h4><p class="review-card-info">2023 태장고 졸업</p><span class="review-card-badge">수능 화학 1등급 / 내신 화학 전교 1등</span></div><p class="review-card-body">일단 차병건 샘의 강의의 가장 큰 특징은 공부하기 편안한 분위기의 수업과 명료하고 체계적인 수업 커리큘럼이라고 생각합니다. 그리고 개념강의에서 외워야할 부분을 깔끔하게 정리해주셔서 중구난방으로 흩어져 있던 개념들이 정리되어 흐름이 머릿속에 확실히 잡히게 됩니다. 또 배부되는 기본 개념과 심화 개념까지 다 포함된 자료들도 엄청 큰 도움이 되었습니다. </p></div>
+                    <div class="review-card"><div class="review-card-header"><h4 class="review-card-name">조00 (고려대 컴퓨터학)</h4><p class="review-card-info">2023 현대고 졸업</p><span class="review-card-badge">수능 화학 1등급, 내신 1등급</span></div><p class="review-card-body">고등학교 내내 차병건 선생님의 수업을 들었습니다. 강의하실 때의 에너지가 수업을 듣는 학생들까지 힘이 나게 해주시고 반복적인 문제풀이를 통해 개념부터 확실히 가르쳐주십니다. 문제풀이가 중요한 과학 과목 특성에 맞게 다양한 유형의 문제를 풀게끔 하시고 각 유형에 알맞은 풀이 방법도 꼼꼼히 알려주십니다. 개념을 확실히 아는 게 중요한 통합과학과 유형별 문제에 대응하는 방법을 아는 것이 중요한 화학 과목의 특성에 맞게 수업을 구성해주십니다. 차병건 선생님 수업을 통해 공부하면서 과학에 대한 자신감을 얻었고 성공적인 결과도 얻을 수 있었습니다</p></div>
+                    <div class="review-card"><div class="review-card-header"><h4 class="review-card-name">임00 (연세대 간호학)</h4><p class="review-card-info">2022 현대고 졸업</p><span class="review-card-badge">수능 화학 1등급, 내신 2등급</span></div><p class="review-card-body">고등학교 3년 동안 선생님의 수업을 들으면 화학 점수는 항상 안정적으로 유지 됐습니다. 특히 선생님이 시험 기간 내내 주시는 자료들과 기출 문제 자료들은 학교 시험에서 큰 도움이 됐습니다. 모르는 부분은 알때 까지 여러 방법으로 설명해 주시고 약한 부분들까지 꼼꼼하게 체크해 주셨습니다. 큰 목소리와 넘치는 에너지로 수업해주시는 차병건 선생님은 정말 최고입니다. </p></div>
+                    <div class="review-card"><div class="review-card-header"><h4 class="review-card-name">손00 (연세대 전자전기공부)</h4><p class="review-card-info">22024 신갈고 졸업</p><span class="review-card-badge">수능 화학 1등급, 내신화학 1등급</span></div><p class="review-card-body">학교 친구들의 추천으로 차병건 선생님 수업을 처음 접하게 됐습니다. 고1 윈터 스쿨부터 고3 수능 파이널 때 까지 선생님 수업만 들었습니다. 2년 가까지 본 선생님은 모든 수업시간 저희에게 최선을 다하는 모습을 보여주셨습니다 .  특히 화학을 어떻게 해야 점수를 받을 수 있는지를 확실하게 알려주셨습니다. 선생님 덕에 화학을 정말 재미있게 배웠고 만족스러운 결과도 얻었습니다. 선생님 항상 감사합니다.</p></div>
+                    <div class="review-card"><div class="review-card-header"><h4 class="review-card-name">이00 (고려대 사범대학)</h4><p class="review-card-info">2022 현대고 졸업</p><span class="review-card-badge">수능 화학 1등급, 내신 2등급</span></div><p class="review-card-body">고1 때 처음 만난 차병건 선생님은 학생이 어려워하는 부분을 이해하시고 풀이에 어떤 문제점이 있는지 찾아내어 지적을 잘 해주셨습니다. 그리고 화학에서 생기기 쉬운 오개념들을 잘 잡아주셨습니다. 덕분에 어려운 양적관계도 쉽게 이해하고 문제풀이에 접근할 수 있었고, 결과적으로 성적도 매우 잘 받을 수 있었습니다. 질문도 친근하게 받아주셔 언제든지 모르는 부분을 물어볼 수 있어서 도움이 정말 많이 됐습니다!</p></div>
+                    <div class="review-card"><div class="review-card-header"><h4 class="review-card-name">성00 (연세대 산업공학)</h4><p class="review-card-info">2019 현대고 졸업</p><span class="review-card-badge">수능 화학 만점, 내신 1등급</span></div><p class="review-card-body">차병건 선생님 수업의 가장 큰 장점은 꼼꼼하고 학생의 상황에 따라 특화된 괄리입니다. 고등 과학의 첫 시작 부터 대학에 진학 할때 까지 제 학교 관련 시험 자료와 기타 외부 자료등을 방대하게 챙겨 주셔서 시험에 임할 때 큰 도음을 받았습니다. 선생님 덕분에 고등하교 3년 동안 과학 내신은 항상 1등급을 유지 하였고 수능 또한 화학, 생명과학을 1등급을 받았습니다. 누가 뭐래도 과학은 차병건 선생님 입니다. 정말 감사합니다 쌤.</p></div>
+                </div>
+                <button onclick="showSection('home')" class="back-button">처음으로</button>
+            </section>
+
+
+            <!-- 네비게이션 메뉴 (PC: 4x2, 모바일: 2x4) -->
+            <nav class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mt-10">
+                
+                <!-- 1. 차병건T 프로필 -->
+                <button onclick="showSection('profile')" class="menu-button pastel-1 w-full text-gray-900 font-bold py-4 px-3 text-sm rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    차병건T<br>프로필
+                </button>
+               
+                <!-- 2. 러셀 수능 화학 수업 안내 -->
+                <button onclick="showSection('class-silryeok')" class="menu-button pastel-2 w-full text-gray-900 font-bold py-4 px-3 text-sm rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    러셀 수능 화학<br>수업 안내
+                </button>
+               
+                <!-- 3. 수업 소개 영상 -->
+                <button onclick="showSection('video')" class="menu-button pastel-4 w-full text-gray-900 font-bold py-4 px-3 text-sm rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    수업 소개 영상
+                </button>
+               
+                <!-- 4. 관리 SYSTEM -->
+                <button onclick="showSection('system')" class="menu-button pastel-3 w-full text-gray-900 font-bold py-4 px-3 text-sm rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    관리 SYSTEM
+                </button>
+
+                <!-- 5. 수강생 후기 -->
+                <button onclick="showSection('review')" class="menu-button pastel-5 w-full text-gray-900 font-bold py-4 px-3 text-sm rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    수강생 후기
+                </button>
+
+                <!-- 6. 수업 문의 -->
+                <button onclick="showSection('contact')" class="menu-button pastel-1 w-full text-gray-900 font-bold py-4 px-3 text-sm rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    수업 문의
+                </button>
+                
+                <!-- 7. 메가스터디 러셀 차병건T 수강 신청 -->
+                <a href="https://russeldg.megastudy.net/russel/teacher/teacher_home.asp?code=1520" target="_blank" rel="noopener noreferrer"
+                   class="menu-button pastel-6 w-full text-gray-900 font-bold py-4 px-3 text-sm rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                   메가스터디 러셀<br>차병건T 수강 신청
+                </a>
+
+                <!-- 8. 관리 SYSTEM 맛보기 -->
+                <button onclick="showSection('system-preview')" class="menu-button pastel-3 w-full text-gray-900 font-bold py-4 px-3 text-sm rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    관리 SYSTEM<br>맛보기
+                </button>
+            </nav>
+
+            <!-- 하단 회사명 -->
+            <div class="mt-12 text-center">
+                <p class="text-sm font-bold text-blue-700">(주) 솔베이 에듀케이션</p>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- 자바스크립트 -->
+    <script>
+        // 현재 활성화된 섹션을 추적
+        let currentSection = 'home';
+
+        function showSection(sectionId) {
+            // 모든 섹션 숨기기
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // 클릭한 섹션 또는 홈 섹션 보이기
+            const newSection = document.getElementById(sectionId);
+            if (newSection) {
+                newSection.style.display = 'block';
+                currentSection = sectionId;
+            }
+        }
+
+        // 페이지 로드 시 홈 섹션만 보이도록 초기화
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('home');
+        });
+    </script>
+
+</body>
+</html>
